@@ -3,7 +3,8 @@ const projects = [
     title: "Independent documentary channel",
     category: "Video",
     brand: "Cutshort",
-    role: "Cutshort · 2019 – present",
+    role: "Video · independent",
+    topRight: "Cutshort · 2019 – present",
     result: "Researched, scripted, edited, and published every video, and A/B tested titles and thumbnails on all of them.",
     url: "https://www.youtube.com/@Cutshort",
     link: "View channel",
@@ -140,7 +141,12 @@ function renderProjects(category = "All") {
     const card = document.createElement("article");
     card.className = `project-card project-card-${project.layout || "compact"}`;
 
-    const tag = createTextElement("p", "project-category", project.role);
+    const header = document.createElement("div");
+    header.className = "project-card-header";
+    header.append(createTextElement("p", "project-category", project.role));
+    if (project.topRight) {
+      header.append(createTextElement("p", "project-category project-category-right", project.topRight));
+    }
 
     if (project.layout === "cutshort") {
       const metrics = document.createElement("div");
@@ -160,7 +166,7 @@ function renderProjects(category = "All") {
       link.href = project.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      card.append(tag, metrics, title, description, link);
+      card.append(header, metrics, title, description, link);
       return card;
     }
 
@@ -175,7 +181,7 @@ function renderProjects(category = "All") {
       const description = createTextElement("p", "project-result", project.result);
       const link = createTextElement("a", "project-link", `${project.link} ↗`);
       link.href = project.url;
-      card.append(tag, metric, title, description, link);
+      card.append(header, metric, title, description, link);
       return card;
     }
 
@@ -189,7 +195,7 @@ function renderProjects(category = "All") {
     const description = createTextElement("p", "project-result", project.cardDescription);
     const link = createTextElement("a", "project-link", `${project.link} ↗`);
     link.href = project.url || "#contact";
-    card.append(tag, metric, title, description, link);
+    card.append(header, metric, title, description, link);
     return card;
   }));
   projectGrid.setAttribute("aria-busy", "false");

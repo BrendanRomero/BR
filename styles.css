@@ -512,6 +512,26 @@ body { letter-spacing: -.005em; }
   line-height: 1.4;
   text-transform: uppercase;
 }
+.work-section .project-card-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+.work-section .project-card-header .project-category {
+  margin: 0;
+  white-space: nowrap;
+}
+.work-section .project-card-header .project-category-right {
+  text-align: right;
+}
+.work-section-footer {
+  margin: 15px 0 0;
+  color: #8091a8;
+  font-size: 8.5px;
+  line-height: 1.4;
+}
 .work-section .project-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -531,7 +551,7 @@ body { letter-spacing: -.005em; }
 .work-section .project-card-cutshort .project-link,
 .work-section .project-card-ppc .project-link { margin-left: auto; }
 .work-section .project-card-cutshort .project-link { position: absolute; right: 16px; bottom: 18px; }
-.work-section .project-card-cutshort { position: relative; padding-right: 120px; }
+.work-section .project-card-cutshort { position: relative; padding-right: 16px; }
 .work-section .project-card-ppc .project-metric-value { font-size: 40px; }
 
 .work-section .project-grid.is-filtered {
