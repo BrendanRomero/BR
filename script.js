@@ -68,6 +68,20 @@ const projects = [
     metricLabel: "follower growth on 400K+ base",
     cardTitle: "Cross-channel audience growth",
     cardDescription: "Posted daily across four channels, testing short video, live, and infographics."
+  },
+  {
+    title: "JBCI Construction brand development",
+    category: "Content Marketing",
+    brand: "JBCI Construction",
+    role: "Brand development · JBCI Construction",
+    result: "Dedicated brand development case study placeholder.",
+    url: "#contact",
+    link: "Add case study",
+    layout: "compact",
+    metric: "Case study",
+    metricLabel: "Brand scope and outcomes to be documented",
+    cardTitle: "JBCI Construction brand development",
+    cardDescription: "Placeholder for a dedicated brand case study covering visual identity, messaging, and marketing materials."
   }
 ];
 
