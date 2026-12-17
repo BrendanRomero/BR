@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Brendan Romero is a Portland-based digital marketer who turns complex stories into content that earns attention and press.">
+    <meta property="og:title" content="Brendan Romero — Digital Marketer">
+    <meta property="og:description" content="Content marketing, public relations, and video for stories that deserve attention.">
+    <meta property="og:type" content="website">
+    <title>Brendan Romero — Portland-based Digital Marketer</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Brendan Romero, home">BR<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#brands">Brands</a>
+        <a href="#work">Work</a>
+        <a href="#video">Video</a>
+        <a href="#writing">Writing</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero content-wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="availability-dot" aria-hidden="true"></span> Portland-based digital marketer</p>
+          <h1 id="hero-title">Brendan<br><span>Romero.</span></h1>
+          <p class="hero-positioning">I turn complex stories into content that earns attention and press.</p>
+          <p class="hero-supporting">Content marketing, public relations, and video—made clearer, more useful, and more human.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View my work <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-proof" aria-label="YouTube channel milestone">
+          <div class="proof-orbit" aria-hidden="true"><span>100K</span></div>
+          <p class="eyebrow">Built from the ground up</p>
+          <p class="proof-number">100,000</p>
+          <p class="proof-label">YouTube subscribers</p>
+          <a href="https://www.youtube.com/cutshort" target="_blank" rel="noopener noreferrer">See the channel <span aria-hidden="true">↗</span></a>
+        </aside>
+        <a class="hero-scroll" href="#brands"><span aria-hidden="true">↓</span> Scroll to explore</a>
+      </section>
+
+      <section class="brands-section section-pad" id="brands" aria-labelledby="brands-title">
+        <div class="content-wrap">
+          <div class="section-kicker">
+            <p class="eyebrow">Experience across industries</p>
+            <h2 class="visually-hidden" id="brands-title">Brands I’ve worked with</h2>
+          </div>
+          <ul class="brand-list" aria-label="Brands I've worked with">
+            <li>AEM <span>Electronics</span></li>
+            <li>Holley <span>Performance Products</span></li>
+            <li>Apollo <span>Aero</span></li>
+            <li>WTA <span>Workforce Training Associates</span></li>
+            <li>JBCI <span>Construction</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="work-section section-pad content-wrap" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">Strategy to <span>story.</span></h2>
+          </div>
+          <p class="section-intro">A look at the content, PR, and video work I bring to a team. Replace the clearly marked sample details with your live projects.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-button" type="button" data-filter="All" aria-pressed="true">All <span>06</span></button>
+          <button class="filter-button" type="button" data-filter="Content Marketing" aria-pressed="false">Content Marketing</button>
+          <button class="filter-button" type="button" data-filter="PR" aria-pressed="false">PR</button>
+          <button class="filter-button" type="button" data-filter="Video" aria-pressed="false">Video</button>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite" aria-busy="true"></div>
+        <p class="placeholder-note">Project titles, roles, results, and links are editable placeholders—not claims about completed client work.</p>
+      </section>
+
+      <section class="video-section section-pad" id="video" aria-labelledby="video-title">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Video</p>
+              <h2 id="video-title">Made to <span>be watched.</span></h2>
+            </div>
+            <a class="inline-link" href="https://www.youtube.com/cutshort" target="_blank" rel="noopener noreferrer">Visit my YouTube channel <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="video-grid" id="video-grid"></div>
+          <p class="placeholder-note">Replace the sample IDs in <code>script.js</code> with your YouTube video IDs to display your videos.</p>
+        </div>
+      </section>
+
+      <section class="writing-section section-pad content-wrap" id="writing" aria-labelledby="writing-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Press &amp; writing</p>
+            <h2 id="writing-title">Words that <span>travel.</span></h2>
+          </div>
+          <p class="section-intro">Press releases, editorial, and stories built to make the message clear and give people a reason to care.</p>
+        </div>
+        <ol class="writing-list" id="writing-list"></ol>
+        <p class="placeholder-note">Writing titles, dates, outlets, and links below are placeholders. Add publication-ready samples before sharing.</p>
+      </section>
+
+      <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
+        <div class="content-wrap experience-layout">
+          <div class="experience-heading">
+            <p class="eyebrow">Experience</p>
+            <h2 id="experience-title">Steady hands.<br><span>Curious mind.</span></h2>
+            <p>8+ years helping teams keep marketing moving—from the first brief to the final report.</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <p class="timeline-years">[Years]</p>
+              <div><h3>[Role title]</h3><p class="timeline-company">[Company name]</p><p class="timeline-description">[One line about your scope, team, or contribution.]</p></div>
+            </article>
+            <article class="timeline-item">
+              <p class="timeline-years">[Years]</p>
+              <div><h3>[Role title]</h3><p class="timeline-company">[Company name]</p><p class="timeline-description">[One line about your scope, team, or contribution.]</p></div>
+            </article>
+            <article class="timeline-item">
+              <p class="timeline-years">[Years]</p>
+              <div><h3>[Role title]</h3><p class="timeline-company">[Company name]</p><p class="timeline-description">[One line about your scope, team, or contribution.]</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section section-pad content-wrap" id="about" aria-labelledby="about-title">
+        <div class="about-photo" role="img" aria-label="Photo placeholder for Brendan Romero">
+          <span>BR<span>.</span></span>
+          <small>Photo placeholder</small>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">A bit about me</p>
+          <h2 id="about-title">Clear work.<br><span>Good people.</span></h2>
+          <p>Marketing specialist with 8+ years of experience across technology, consulting, and consumer product brands. Experienced in email marketing, paid media, campaign reporting, marketing automation, and AI-assisted workflows.</p>
+          <p>I support marketing managers and team leads by keeping campaigns on schedule and turning performance data into clear recommendations. I also built my own YouTube channel to 100,000 subscribers.</p>
+          <h3 class="what-i-do-title">What I do</h3>
+          <ul class="skills-list">
+            <li>Content strategy</li>
+            <li>Press releases</li>
+            <li>Media relations</li>
+            <li>Video production</li>
+            <li>SEO writing</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact-section section-pad" id="contact" aria-labelledby="contact-title">
+        <div class="content-wrap contact-layout">
+          <div>
+            <p class="eyebrow">Start a conversation</p>
+            <h2 id="contact-title">Let’s make<br><span>your story matter.</span></h2>
+          </div>
+          <div class="contact-details">
+            <a class="email-link" href="mailto:BrendanDRomero@gmail.com">BrendanDRomero@gmail.com <span aria-hidden="true">↗</span></a>
+            <ul class="social-links">
+              <li><a href="https://www.linkedin.com/in/brendan-romero/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.youtube.com/cutshort" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer content-wrap">
+      <a class="wordmark" href="#top" aria-label="Back to top">BR<span>.</span></a>
+      <p>Portland-based. People-focused. Always curious.</p>
+      <span>© <span id="year"></span> Brendan Romero</span>
+    </footer>
+  </body>
+</html>
