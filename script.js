@@ -77,42 +77,72 @@ const videos = [
     title: 'The Lightest, Brightest, Ultimate 7" Digital Dashboard Display - CD-7 Carbon',
     channel: "AEM Electronics",
     thumbnail: "./assets/videos/aem-cd7-dashboard.jpg",
-    start: 0
+    start: 0,
+    type: "Product marketing",
+    objective: "Show the display’s features and help potential customers understand how it fits their vehicle.",
+    audience: "Automotive enthusiasts and vehicle builders",
+    responsibility: "Production and video presentation",
+    purpose: "Product education and consideration"
   },
   {
     id: "mNOYS-duUJY",
     title: "EV Electrical Systems BASICS!",
     channel: "AEM Electronics",
     thumbnail: "./assets/videos/aem-ev-systems-basics.jpg",
-    start: 57
+    start: 57,
+    type: "Educational content",
+    objective: "Explain EV electrical systems in an accessible, practical format.",
+    audience: "EV builders, technicians, and technical learners",
+    responsibility: "Script development and video production",
+    purpose: "Category education and brand expertise"
   },
   {
     id: "g4c9CNUGCsI",
     title: "Holley Sniper 2 EFI: Your Complete Installation Guide To Sniper 2",
     channel: "Holley",
     thumbnail: "./assets/videos/holley-sniper-installation.jpg",
-    start: 0
+    start: 0,
+    type: "Product education",
+    objective: "Walk viewers through installation and setup so they can understand the complete process.",
+    audience: "Automotive owners and EFI installers",
+    responsibility: "Video production and instructional presentation",
+    purpose: "Purchase support and product adoption"
   },
   {
     id: "WXwXaBu1uPU",
     title: "The $50 Million Disaster of James Cameron's Spider-Man",
     channel: "Cutshort",
     thumbnail: "./assets/videos/replacement-video.jpg",
-    start: 1112
+    start: 1112,
+    type: "Independent documentary",
+    objective: "Research and tell the story behind an unproduced film project.",
+    audience: "Film-history viewers and documentary audiences",
+    responsibility: "Research, scripting, editing, and publication",
+    purpose: "Audience growth and independent storytelling"
   },
   {
     id: "92sKxNWaXO4",
     title: "Live at SEMA: Electrifying a Vehicle in Just 3 Days",
     channel: "Ampere EV",
     thumbnail: "./assets/videos/ampere-sema-video.jpg",
-    start: 578
+    start: 578,
+    type: "Event promotion",
+    objective: "Document an accelerated vehicle-electrification project during SEMA.",
+    audience: "Automotive professionals and EV industry audiences",
+    responsibility: "Video planning, filming, and production",
+    purpose: "Event coverage and brand visibility"
   },
   {
     id: "DyzXxzycXgk",
     title: "S3, E1 Mike Rowe Video Interview",
     channel: "The Truck Show Podcast",
     thumbnail: "./assets/videos/truck-show-mike-rowe.jpg",
-    start: 1670
+    start: 1670,
+    type: "Promotional interview",
+    objective: "Present an interview segment featuring Mike Rowe for a truck-industry podcast audience.",
+    audience: "Truck enthusiasts and workforce-focused viewers",
+    responsibility: "Interview production and final video presentation",
+    purpose: "Editorial engagement and audience interest"
   }
 ];
 
@@ -252,8 +282,25 @@ videos.forEach((video, index) => {
   caption.className = "video-caption";
   caption.append(
     createTextElement("span", "video-channel", video.channel),
-    createTextElement("h3", "video-title", video.title)
+    createTextElement("h3", "video-title", video.title),
+    createTextElement("p", "video-type", video.type),
+    createTextElement("p", "video-description", video.objective)
   );
+  const context = document.createElement("dl");
+  context.className = "video-context";
+  [
+    ["Audience", video.audience],
+    ["My role", video.responsibility],
+    ["Purpose", video.purpose]
+  ].forEach(([term, detail]) => {
+    const group = document.createElement("div");
+    group.append(
+      createTextElement("dt", "video-context-term", term),
+      createTextElement("dd", "video-context-detail", detail)
+    );
+    context.append(group);
+  });
+  caption.append(context);
   figure.append(poster, caption);
   videoGrid.append(figure);
 });
