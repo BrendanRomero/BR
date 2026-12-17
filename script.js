@@ -1,57 +1,72 @@
 const projects = [
   {
+    title: "Independent documentary channel",
+    category: "Video",
+    brand: "Cutshort",
+    role: "Cutshort · 2019 – present",
+    result: "Researched, scripted, edited, and published every video, and A/B tested titles and thumbnails on all of them.",
+    url: "https://www.youtube.com/@Cutshort",
+    link: "View channel",
+    layout: "cutshort",
+    metrics: [
+      { value: "17M+", label: "lifetime views" },
+      { value: "100K+", label: "subscribers" },
+      { value: "2% → 6.1%", label: "click-through rate" }
+    ]
+  },
+  {
     title: "Multi-channel PPC portfolio",
     category: "Paid Media",
     brand: "Breadcrumb Consulting",
-    role: "Paid Media & Content Specialist",
-    result: "Managed $20,000 monthly across eight accounts on Google, Meta, and LinkedIn; lowered CPA by 8%.",
+    role: "Paid media · Breadcrumb Consulting",
+    result: "Moved budget by CPA across Google, Meta, and LinkedIn and cut CPA 8%.",
     url: "#contact",
-    link: "Discuss this work"
-  },
-  {
-    title: "GA4 conversion reporting",
-    category: "Paid Media",
-    brand: "Breadcrumb Consulting",
-    role: "Paid Media & Content Specialist",
-    result: "Built conversion tracking and dashboards across eight accounts for CPL, ROI, and ROAS visibility.",
-    url: "#contact",
-    link: "Discuss this work"
+    link: "Discuss this work",
+    layout: "ppc",
+    metric: "$20K",
+    metricLabel: "managed per month, 8 accounts"
   },
   {
     title: "Repeatable content planning",
     category: "Content Marketing",
     brand: "Breadcrumb Consulting",
-    role: "Paid Media & Content Specialist",
+    role: "Paid media · Breadcrumb Consulting",
     result: "Created multi-channel calendars and weekly CTR/ROI reports; contributed to 30% engagement growth.",
     url: "#contact",
-    link: "Discuss this work"
+    link: "Discuss this work",
+    layout: "compact",
+    metric: "+30%",
+    metricLabel: "engagement across platforms",
+    cardTitle: "Content planning and GA4 reporting",
+    cardDescription: "Repeatable content calendars, plus conversion dashboards showing CPL, ROI, and ROAS."
   },
   {
-    title: "Weekly long-form video program",
-    category: "Content Marketing",
+    title: "Weekly long-form video",
+    category: "Video",
     brand: "Holley Performance Products",
-    role: "Digital Marketing Specialist",
+    role: "Video · Holley Performance Products",
     result: "Led pre-production through post-production for videos averaging 50,000 views.",
     url: "#contact",
-    link: "Discuss this work"
+    link: "Discuss this work",
+    layout: "compact",
+    metric: "50K",
+    metricLabel: "average views per video",
+    cardTitle: "Weekly long-form video",
+    cardDescription: "Led every video from pre-production through post."
   },
   {
     title: "Cross-channel audience growth",
-    category: "Video",
+    category: "Content Marketing",
     brand: "Holley Performance Products",
-    role: "Digital Marketing Specialist",
+    role: "Content · Holley Performance Products",
     result: "Managed 400,000+ followers across four channels and grew the audience 28% through daily testing.",
     url: "#contact",
-    link: "Discuss this work"
-  },
-  {
-    title: "Independent documentary channel",
-    category: "Video",
-    brand: "Cutshort",
-    role: "Creator & Producer",
-    result: "Built 100,000+ subscribers and 17M+ lifetime views; improved thumbnail CTR from 2% to 6.1%.",
-    url: "https://www.youtube.com/@Cutshort",
-    link: "View channel"
+    link: "Discuss this work",
+    layout: "compact",
+    metric: "+28%",
+    metricLabel: "follower growth on 400K+ base",
+    cardTitle: "Cross-channel audience growth",
+    cardDescription: "Posted daily across four channels, testing short video, live, and infographics."
   }
 ];
 
@@ -120,25 +135,61 @@ function renderProjects(category = "All") {
     ? projects
     : projects.filter((project) => project.category === category);
 
-  projectGrid.replaceChildren(...visibleProjects.map((project, index) => {
+  projectGrid.classList.toggle("is-filtered", category !== "All");
+  projectGrid.replaceChildren(...visibleProjects.map((project) => {
     const card = document.createElement("article");
-    card.className = "project-card";
+    card.className = `project-card project-card-${project.layout || "compact"}`;
 
-    const number = createTextElement("span", "project-number", String(index + 1).padStart(2, "0"));
-    const tag = createTextElement("span", "project-category", project.category);
-    const title = createTextElement("h3", "project-title", project.title);
-    const brand = createTextElement("p", "project-brand", project.brand);
-    const role = createTextElement("p", "project-role", project.role);
-    const result = createTextElement("p", "project-result", project.result);
-    const link = createTextElement("a", "project-link", `${project.link} ↗`);
-    link.href = project.url || "#contact";
-    link.setAttribute("aria-label", `${project.link}: ${project.title}`);
-    if (project.url.startsWith("http")) {
+    const tag = createTextElement("p", "project-category", project.role);
+
+    if (project.layout === "cutshort") {
+      const metrics = document.createElement("div");
+      metrics.className = "project-metrics";
+      project.metrics.forEach((item) => {
+        const metric = document.createElement("div");
+        metric.className = "project-metric";
+        metric.append(
+          createTextElement("strong", "project-metric-value", item.value),
+          createTextElement("span", "project-metric-label", item.label)
+        );
+        metrics.append(metric);
+      });
+      const title = createTextElement("h3", "project-title", "Independent documentary channel");
+      const description = createTextElement("p", "project-result", project.result);
+      const link = createTextElement("a", "project-link", `${project.link} ↗`);
+      link.href = project.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      card.append(tag, metrics, title, description, link);
+      return card;
     }
 
-    card.append(number, tag, title, brand, role, result, link);
+    if (project.layout === "ppc") {
+      const metric = document.createElement("div");
+      metric.className = "project-metric project-metric-main";
+      metric.append(
+        createTextElement("strong", "project-metric-value", project.metric),
+        createTextElement("span", "project-metric-label", project.metricLabel)
+      );
+      const title = createTextElement("h3", "project-title", project.title);
+      const description = createTextElement("p", "project-result", project.result);
+      const link = createTextElement("a", "project-link", `${project.link} ↗`);
+      link.href = project.url;
+      card.append(tag, metric, title, description, link);
+      return card;
+    }
+
+    const metric = document.createElement("div");
+    metric.className = "project-metric project-metric-main";
+    metric.append(
+      createTextElement("strong", "project-metric-value", project.metric),
+      createTextElement("span", "project-metric-label", project.metricLabel)
+    );
+    const title = createTextElement("h3", "project-title", project.cardTitle);
+    const description = createTextElement("p", "project-result", project.cardDescription);
+    const link = createTextElement("a", "project-link", `${project.link} ↗`);
+    link.href = project.url || "#contact";
+    card.append(tag, metric, title, description, link);
     return card;
   }));
   projectGrid.setAttribute("aria-busy", "false");

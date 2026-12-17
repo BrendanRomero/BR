@@ -450,3 +450,129 @@ body { letter-spacing: -.005em; }
   .education-card { min-height: 74px; }
   .site-footer { min-height: 90px; }
 }
+
+/* Selected Work redesign */
+.work-section {
+  width: min(1160px, calc(100% - 56px));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 44px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 30% 10%, rgba(58, 99, 154, .18), transparent 28%),
+    #17253a;
+  color: #eef4fc;
+}
+.work-section.section-pad { padding-block: 52px 36px; }
+.work-section .eyebrow { color: #9eb0c8; }
+.work-section .section-heading { align-items: start; margin-bottom: 22px; }
+.work-section .section-heading h2 { margin-top: 8px; font-size: clamp(40px, 5vw, 56px); color: #f4f7fb; }
+.work-section .section-heading h2 span { color: #f4f7fb; }
+.work-section .section-intro { max-width: 420px; margin-top: 12px; color: #aab8cc; font-size: 12px; line-height: 1.7; }
+.work-section .filter-bar { border: 0; gap: 8px; padding: 0 0 18px; }
+.work-section .filter-button { min-height: 35px; border: 1px solid #2d4161; border-radius: 999px; background: transparent; color: #bdc9da; box-shadow: none; }
+.work-section .filter-button:hover,
+.work-section .filter-button[aria-pressed="true"] { border-color: #79aef2; background: #79aef2; color: #17253a; }
+.work-section .project-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  border-top: 1px solid #2a3b54;
+  border-bottom: 1px solid #2a3b54;
+}
+.work-section .project-card {
+  min-height: 210px;
+  margin: 0;
+  border: 0;
+  border-right: 1px solid #2a3b54;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 22px 16px 18px;
+  transition: background .18s ease;
+}
+.work-section .project-card:hover { transform: none; border-color: #2a3b54; background: rgba(255, 255, 255, .025); box-shadow: none; }
+.work-section .project-card-cutshort { grid-column: span 8; }
+.work-section .project-card-ppc { grid-column: span 4; border-right: 0; }
+.work-section .project-card:nth-of-type(n+3) { min-height: 220px; border-top: 1px solid #2a3b54; }
+.work-section .project-card:nth-of-type(n+3) { grid-column: span 4; }
+.work-section .project-card:nth-of-type(5) { border-right: 0; }
+.work-section .project-category {
+  display: block;
+  min-height: 18px;
+  margin: 0 0 14px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #9eb0c8;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.work-section .project-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.work-section .project-metric { display: flex; flex-direction: column; align-items: flex-start; }
+.work-section .project-metric-main { margin: 0 0 12px; }
+.work-section .project-metric-value { color: #77aaf0; font-size: 44px; font-weight: 760; letter-spacing: -.055em; line-height: .95; }
+.work-section .project-metrics .project-metric-value { font-size: clamp(30px, 4vw, 42px); white-space: nowrap; }
+.work-section .project-metric-label { margin-top: 7px; color: #aab8cc; font-size: 9px; line-height: 1.35; }
+.work-section .project-title { min-height: 0; max-width: none; margin: 0 0 5px; color: #f1f5fb; font-size: 15px; line-height: 1.35; }
+.work-section .project-result { max-width: 620px; margin: 0 0 12px; color: #aab8cc; font-size: 10px; line-height: 1.65; }
+.work-section .project-link { margin-top: auto; color: #78a9ed; font-size: 9.5px; }
+.work-section .project-card-cutshort,
+.work-section .project-card-ppc { display: flex; flex-direction: column; }
+.work-section .project-card-cutshort .project-link,
+.work-section .project-card-ppc .project-link { margin-left: auto; }
+.work-section .project-card-cutshort .project-link { position: absolute; right: 16px; bottom: 18px; }
+.work-section .project-card-cutshort { position: relative; padding-right: 120px; }
+.work-section .project-card-ppc .project-metric-value { font-size: 40px; }
+
+.work-section .project-grid.is-filtered {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 0;
+}
+.work-section .project-grid.is-filtered .project-card {
+  grid-column: span 1;
+  border-top: 1px solid #2a3b54;
+  border-right: 1px solid #2a3b54;
+}
+.work-section .project-grid.is-filtered .project-card:last-child { border-right: 0; }
+
+@media (max-width: 850px) {
+  .work-section { width: min(1120px, calc(100% - 48px)); padding-inline: 30px; }
+  .work-section .project-card-cutshort { grid-column: span 7; }
+  .work-section .project-card-ppc { grid-column: span 5; }
+  .work-section .project-metrics { gap: 8px; }
+  .work-section .project-metrics .project-metric-value { font-size: 28px; }
+  .work-section .project-card-cutshort { padding-right: 16px; }
+  .work-section .project-card-cutshort .project-link { position: static; margin: auto 0 0; }
+}
+
+@media (max-width: 640px) {
+  .work-section { width: calc(100% - 36px); padding-inline: 18px; }
+  .work-section.section-pad { padding-block: 44px 28px; }
+  .work-section .section-heading { margin-bottom: 18px; }
+  .work-section .section-heading h2 { font-size: 38px; }
+  .work-section .section-intro { margin-top: 8px; }
+  .work-section .filter-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; }
+  .work-section .project-grid,
+  .work-section .project-grid.is-filtered { grid-template-columns: 1fr; }
+  .work-section .project-card,
+  .work-section .project-card-cutshort,
+  .work-section .project-card-ppc,
+  .work-section .project-card:nth-of-type(n+3),
+  .work-section .project-grid.is-filtered .project-card { grid-column: 1; min-height: 190px; border-right: 0; border-top: 1px solid #2a3b54; }
+  .work-section .project-card:first-child { border-top: 0; }
+  .work-section .project-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-section .project-metrics .project-metric-value { font-size: 25px; }
+  .work-section .project-metric-label { font-size: 8px; }
+  .work-section .project-card-cutshort { padding-right: 16px; }
+  .work-section .project-card-cutshort .project-link { position: static; margin: auto 0 0; }
+}
