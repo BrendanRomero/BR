@@ -78,11 +78,11 @@ const videos = [
     start: 0
   },
   {
-    id: "5eZhYwDxYPc",
-    title: "Inside the $100 Million Disaster of Marvel's Blade",
+    id: "WXwXaBu1uPU",
+    title: "The $50 Million Disaster of James Cameron's Spider-Man",
     channel: "Cutshort",
-    thumbnail: "./assets/videos/cutshort-blade-video.jpg",
-    start: 187
+    thumbnail: "./assets/videos/replacement-video.jpg",
+    start: 1112
   },
   {
     id: "92sKxNWaXO4",
