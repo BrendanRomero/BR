@@ -66,6 +66,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .button-secondary { border-color: var(--line); background: var(--surface); }
 .button-secondary:hover { background: var(--surface-muted); }
 .hero-proof { position: relative; overflow: hidden; padding: 34px 30px 31px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.proof-portrait { position: absolute; z-index: 2; right: 18px; bottom: 18px; width: 72px; height: 72px; object-fit: cover; object-position: 50% 28%; border: 4px solid var(--surface); border-radius: 50%; box-shadow: var(--shadow); }
 .proof-orbit { position: absolute; top: -66px; right: -54px; width: 180px; height: 180px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 13px; font-weight: 750; }
 .proof-orbit::before, .proof-orbit::after { position: absolute; content: ""; border: 1px solid var(--line); border-radius: 50%; }
 .proof-orbit::before { inset: 14px; }
@@ -79,6 +80,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .hero-proof > a span { padding-left: 5px; }
 .hero-scroll { position: absolute; bottom: 28px; left: 0; display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10px; font-weight: 600; }
 .hero-scroll span { color: var(--accent); font-size: 18px; }
+
+.portland-feature { position: relative; width: 100%; height: 260px; overflow: hidden; margin: 0; border-block: 1px solid var(--line); background: var(--surface-muted); }
+.portland-feature img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.portland-feature::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #101722b5 0%, transparent 58%); }
+.portland-feature figcaption { position: absolute; z-index: 1; left: max(24px, calc((100vw - 1120px) / 2)); bottom: 28px; display: flex; flex-direction: column; color: #fff; }
+.portland-feature figcaption span { font-size: clamp(19px, 2.5vw, 28px); font-weight: 750; letter-spacing: -.04em; }
+.portland-feature figcaption small { margin-top: 3px; color: #ffffffbd; font-size: 9px; }
 
 .brands-section { overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); }
 .section-kicker { margin-bottom: 20px; }
@@ -163,12 +171,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .about-photo::after { transform: translate(18px, 4px); }
 .about-photo > span { position: relative; z-index: 1; color: var(--accent); font-size: 80px; font-weight: 800; letter-spacing: -.1em; }
 .about-photo > span span { color: var(--text); }
-.about-photo small { position: absolute; bottom: 17px; left: 18px; color: var(--muted); font-size: 9px; }
+.about-photo img { position: absolute; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: saturate(.92) contrast(1.02); }
+.about-photo::after { z-index: 2; background: linear-gradient(transparent 62%, #101722a8); border: 0; border-radius: 0; width: 100%; height: 100%; transform: none; }
+.about-photo small { position: absolute; z-index: 3; bottom: 17px; left: 18px; color: #fff; font-size: 9px; }
 .about-copy h2 { margin-bottom: 20px; }
 .about-copy > p:not(.eyebrow) { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .what-i-do-title { margin: 21px 0 11px; font-size: 11px; font-weight: 750; }
 .skills-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
 .skills-list li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9px; font-weight: 600; }
+.credential-list li { border-style: dashed; background: var(--surface-muted); }
 
 .contact-section { background: var(--text); color: var(--page); }
 .contact-layout { display: flex; align-items: end; justify-content: space-between; gap: 35px; }
@@ -187,6 +198,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .education-heading { margin-bottom: 14px; }
 .education-heading h2 { margin: 0; }
 .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.education-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 .education-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 13px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .education-logo { width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
 .education-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -223,6 +235,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .hero-positioning { max-width: 500px; font-size: 21px; }
   .hero-supporting { font-size: 12px; }
   .hero-proof { max-width: 390px; padding: 26px; }
+  .proof-portrait { right: 20px; bottom: 20px; }
+  .portland-feature { height: 210px; }
+  .portland-feature figcaption { left: 20px; bottom: 21px; }
   .proof-number { margin-top: 42px; }
   .hero-scroll { bottom: 22px; }
   .brand-track { animation-duration: 60s; }
