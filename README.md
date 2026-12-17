@@ -13,5 +13,8 @@ Open `index.html` in a browser or run a local static server from the repository 
 - Replace the press and writing examples in the `writingSamples` array at the top of `script.js`.
 - Fill in the experience timeline and replace the photo placeholder in `index.html`.
 - Replace placeholder project results with verified outcomes before sharing.
+- The scrolling brand strip uses local logo assets in `assets/logos/`; those can be replaced with approved higher-resolution brand files.
 
 The site uses system fonts, relative paths for local assets, and the visitor's light/dark system preference. The YouTube section embeds videos from `youtube-nocookie.com`.
+
+The marquee logo assets are from the listed companies' public sites or their site favicons. Each logo links to its corresponding company website.
