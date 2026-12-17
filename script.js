@@ -1,50 +1,50 @@
 const projects = [
   {
-    title: "Placeholder: launch content hub",
+    title: "[PLACEHOLDER: project title]",
     category: "Content Marketing",
     brand: "AEM Electronics",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   },
   {
-    title: "Placeholder: product education series",
+    title: "[PLACEHOLDER: project title]",
     category: "Content Marketing",
     brand: "Holley Performance Products",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   },
   {
-    title: "Placeholder: company announcement",
+    title: "[PLACEHOLDER: project title]",
     category: "PR",
     brand: "Apollo Aero",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   },
   {
-    title: "Placeholder: media relations campaign",
+    title: "[PLACEHOLDER: project title]",
     category: "PR",
     brand: "Workforce Training Associates",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   },
   {
-    title: "Placeholder: customer story film",
+    title: "[PLACEHOLDER: project title]",
     category: "Video",
     brand: "JBCI Construction",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   },
   {
-    title: "Placeholder: channel video campaign",
+    title: "[PLACEHOLDER: project title]",
     category: "Video",
     brand: "AEM Electronics",
-    role: "[Your role]",
-    result: "[Add a one-line result supported by verified data.]",
+    role: "[PLACEHOLDER: your role]",
+    result: "[PLACEHOLDER: verified project result]",
     url: "#contact"
   }
 ];
@@ -95,10 +95,10 @@ const videos = [
 ];
 
 const writingSamples = [
-  { title: "[Press release or article title]", date: "[Month YYYY]", outlet: "AEM Electronics", url: "#contact" },
-  { title: "[Press release or article title]", date: "[Month YYYY]", outlet: "Holley Performance Products", url: "#contact" },
-  { title: "[Press release or article title]", date: "[Month YYYY]", outlet: "Apollo Aero", url: "#contact" },
-  { title: "[Press release or article title]", date: "[Month YYYY]", outlet: "Workforce Training Associates", url: "#contact" }
+  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
+  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
+  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
+  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" }
 ];
 
 const projectGrid = document.querySelector("#project-grid");
@@ -132,9 +132,9 @@ function renderProjects(category = "All") {
     const brand = createTextElement("p", "project-brand", project.brand);
     const role = createTextElement("p", "project-role", project.role);
     const result = createTextElement("p", "project-result", project.result);
-    const link = createTextElement("a", "project-link", "Replace with project link ↗");
+    const link = createTextElement("a", "project-link", "[PLACEHOLDER: project link] ↗");
     link.href = project.url || "#contact";
-    link.setAttribute("aria-label", `Replace with a project link for ${project.title}`);
+    link.setAttribute("aria-label", `Add a project link for ${project.title}`);
 
     card.append(number, tag, title, brand, role, result, link);
     return card;
@@ -157,7 +157,7 @@ videos.forEach((video, index) => {
   const poster = document.createElement("button");
   poster.className = "video-poster";
   poster.type = "button";
-  poster.setAttribute("aria-label", `Play ${video.title}${video.start ? ` from ${video.start} seconds` : ""}`);
+  poster.setAttribute("aria-label", `Play ${video.title}${video.start ? ` at ${video.start} seconds` : ""}`);
 
   const thumbnail = document.createElement("img");
   thumbnail.className = "video-thumbnail";
@@ -209,8 +209,8 @@ writingSamples.forEach((sample, index) => {
   );
   const link = createTextElement("a", "writing-link", sample.title);
   link.href = sample.url || "#contact";
-  link.setAttribute("aria-label", `Replace with article link: ${sample.title}`);
-  const action = createTextElement("span", "writing-action", "Replace link ↗");
+  link.setAttribute("aria-label", `Add a link for this writing sample: ${sample.title}`);
+  const action = createTextElement("span", "writing-action", "[PLACEHOLDER: sample link] ↗");
   link.append(action);
   item.append(link);
   writingList.append(item);
