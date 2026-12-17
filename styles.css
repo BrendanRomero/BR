@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .button-secondary { border-color: var(--line); background: var(--surface); }
 .button-secondary:hover { background: var(--surface-muted); }
 .hero-proof { position: relative; overflow: hidden; padding: 34px 30px 31px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
-.proof-portrait { position: absolute; z-index: 2; right: 18px; bottom: 18px; width: 72px; height: 72px; object-fit: cover; object-position: 50% 28%; border: 4px solid var(--surface); border-radius: 50%; box-shadow: var(--shadow); }
+.proof-portrait { position: absolute; z-index: 2; right: 18px; bottom: 18px; width: 82px; height: 82px; object-fit: cover; object-position: 50% 22%; border: 4px solid var(--surface); border-radius: 12px; box-shadow: var(--shadow); }
 .proof-orbit { position: absolute; top: -66px; right: -54px; width: 180px; height: 180px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 13px; font-weight: 750; }
 .proof-orbit::before, .proof-orbit::after { position: absolute; content: ""; border: 1px solid var(--line); border-radius: 50%; }
 .proof-orbit::before { inset: 14px; }
@@ -163,16 +163,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .timeline-item h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
 .timeline-company { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
 .timeline-description { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+.timeline-details { grid-column: 2; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
 
 .about-section { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(38px, 7vw, 92px); }
 .about-photo { position: relative; min-height: 405px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(145deg, var(--accent-soft), var(--surface-muted)); }
-.about-photo::before, .about-photo::after { position: absolute; content: ""; width: 230px; height: 230px; border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent); border-radius: 50%; }
-.about-photo::before { transform: translate(-18px, 4px); }
-.about-photo::after { transform: translate(18px, 4px); }
-.about-photo > span { position: relative; z-index: 1; color: var(--accent); font-size: 80px; font-weight: 800; letter-spacing: -.1em; }
-.about-photo > span span { color: var(--text); }
-.about-photo img { position: absolute; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: saturate(.92) contrast(1.02); }
-.about-photo::after { z-index: 2; background: linear-gradient(transparent 62%, #101722a8); border: 0; border-radius: 0; width: 100%; height: 100%; transform: none; }
+.about-photo::before { display: none; }
+.about-photo::after { z-index: 2; content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 62%, #101722a8); }
+.about-photo img { position: absolute; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: saturate(.92) contrast(1.02); }
 .about-photo small { position: absolute; z-index: 3; bottom: 17px; left: 18px; color: #fff; font-size: 9px; }
 .about-copy h2 { margin-bottom: 20px; }
 .about-copy > p:not(.eyebrow) { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.8; }
@@ -198,7 +195,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .education-heading { margin-bottom: 14px; }
 .education-heading h2 { margin: 0; }
 .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.education-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.education-grid-single { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
 .education-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 13px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .education-logo { width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
 .education-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -265,6 +262,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .experience-layout { grid-template-columns: 1fr; gap: 31px; }
   .experience-heading > p:last-child { margin-top: 13px; }
   .timeline-item { grid-template-columns: 75px 1fr; gap: 11px; }
+  .timeline-details { grid-column: 2; }
   .about-section { grid-template-columns: 1fr; gap: 30px; }
   .about-photo { min-height: 280px; }
   .about-photo::before, .about-photo::after { width: 190px; height: 190px; }

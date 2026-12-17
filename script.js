@@ -100,16 +100,8 @@ const videos = [
   }
 ];
 
-const writingSamples = [
-  { title: "$20,000 in monthly PPC managed", date: "Breadcrumb", outlet: "8 client accounts", url: "#contact", action: "Paid media" },
-  { title: "30% engagement increase", date: "Content", outlet: "Multi-channel campaigns", url: "#contact", action: "Strategy" },
-  { title: "400,000+ social followers managed", date: "Holley", outlet: "28% audience growth", url: "#contact", action: "Social" },
-  { title: "17M+ documentary views", date: "Cutshort", outlet: "100K+ subscribers", url: "https://www.youtube.com/@Cutshort", action: "View channel" }
-];
-
 const projectGrid = document.querySelector("#project-grid");
 const videoGrid = document.querySelector("#video-grid");
-const writingList = document.querySelector("#writing-list");
 const filterButtons = document.querySelectorAll(".filter-button");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
@@ -207,27 +199,6 @@ videos.forEach((video, index) => {
   );
   figure.append(poster, caption);
   videoGrid.append(figure);
-});
-
-writingSamples.forEach((sample, index) => {
-  const item = document.createElement("li");
-  item.className = "writing-item";
-  item.append(
-    createTextElement("span", "writing-number", String(index + 1).padStart(2, "0")),
-    createTextElement("span", "writing-date", sample.date),
-    createTextElement("span", "writing-outlet", sample.outlet)
-  );
-  const link = createTextElement("a", "writing-link", sample.title);
-  link.href = sample.url || "#contact";
-  link.setAttribute("aria-label", `${sample.action}: ${sample.title}`);
-  const action = createTextElement("span", "writing-action", `${sample.action} ↗`);
-  if (sample.url.startsWith("http")) {
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-  }
-  link.append(action);
-  item.append(link);
-  writingList.append(item);
 });
 
 renderProjects();
