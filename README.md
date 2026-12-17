@@ -17,4 +17,4 @@ Open `index.html` in a browser or run a local static server from the repository 
 
 The site uses system fonts, relative paths for local assets, and the visitor's light/dark system preference. The YouTube section embeds videos from `youtube-nocookie.com`.
 
-The marquee logo assets are from the listed companies' public sites or their site favicons. Each logo links to its corresponding company website.
+The marquee logo assets are from the listed companies' public sites or their site favicons. Each logo links to its corresponding company website. Reversed white logos use a dark tile for legibility.
