@@ -181,6 +181,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .social-links { display: flex; gap: 20px; padding: 0; margin: 17px 0 0; list-style: none; }
 .social-links a { color: color-mix(in srgb, var(--page) 72%, transparent); font-size: 10px; font-weight: 650; }
 .social-links a:hover, .email-link:hover { color: var(--accent); }
+.contact-location { margin: 12px 0 0; color: color-mix(in srgb, var(--page) 66%, transparent); font-size: 10px; }
 .education-section { background: var(--surface-muted); }
 .education-section.section-pad { padding-block: 38px; }
 .education-heading { margin-bottom: 14px; }
@@ -189,6 +190,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .education-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 13px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .education-logo { width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
 .education-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.education-logo-text { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); font-size: 8px; font-weight: 800; letter-spacing: .08em; }
 .education-details h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.035em; line-height: 1.35; }
 .education-details h3 a:hover { color: var(--accent); }
 .education-degree { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }

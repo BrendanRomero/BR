@@ -1,51 +1,57 @@
 const projects = [
   {
-    title: "[PLACEHOLDER: project title]",
-    category: "Content Marketing",
-    brand: "AEM Electronics",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
+    title: "Multi-channel PPC portfolio",
+    category: "Paid Media",
+    brand: "Breadcrumb Consulting",
+    role: "Paid Media & Content Specialist",
+    result: "Managed $20,000 monthly across eight accounts on Google, Meta, and LinkedIn; lowered CPA by 8%.",
+    url: "#contact",
+    link: "Discuss this work"
   },
   {
-    title: "[PLACEHOLDER: project title]",
+    title: "GA4 conversion reporting",
+    category: "Paid Media",
+    brand: "Breadcrumb Consulting",
+    role: "Paid Media & Content Specialist",
+    result: "Built conversion tracking and dashboards across eight accounts for CPL, ROI, and ROAS visibility.",
+    url: "#contact",
+    link: "Discuss this work"
+  },
+  {
+    title: "Repeatable content planning",
+    category: "Content Marketing",
+    brand: "Breadcrumb Consulting",
+    role: "Paid Media & Content Specialist",
+    result: "Created multi-channel calendars and weekly CTR/ROI reports; contributed to 30% engagement growth.",
+    url: "#contact",
+    link: "Discuss this work"
+  },
+  {
+    title: "Weekly long-form video program",
     category: "Content Marketing",
     brand: "Holley Performance Products",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
+    role: "Digital Marketing Specialist",
+    result: "Led pre-production through post-production for videos averaging 50,000 views.",
+    url: "#contact",
+    link: "Discuss this work"
   },
   {
-    title: "[PLACEHOLDER: project title]",
-    category: "PR",
-    brand: "Apollo Aero",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
-  },
-  {
-    title: "[PLACEHOLDER: project title]",
-    category: "PR",
-    brand: "Workforce Training Associates",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
-  },
-  {
-    title: "[PLACEHOLDER: project title]",
+    title: "Cross-channel audience growth",
     category: "Video",
-    brand: "JBCI Construction",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
+    brand: "Holley Performance Products",
+    role: "Digital Marketing Specialist",
+    result: "Managed 400,000+ followers across four channels and grew the audience 28% through daily testing.",
+    url: "#contact",
+    link: "Discuss this work"
   },
   {
-    title: "[PLACEHOLDER: project title]",
+    title: "Independent documentary channel",
     category: "Video",
-    brand: "AEM Electronics",
-    role: "[PLACEHOLDER: your role]",
-    result: "[PLACEHOLDER: verified project result]",
-    url: "#contact"
+    brand: "Cutshort",
+    role: "Creator & Producer",
+    result: "Built 100,000+ subscribers and 17M+ lifetime views; improved thumbnail CTR from 2% to 6.1%.",
+    url: "https://www.youtube.com/@Cutshort",
+    link: "View channel"
   }
 ];
 
@@ -95,10 +101,10 @@ const videos = [
 ];
 
 const writingSamples = [
-  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
-  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
-  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" },
-  { title: "[PLACEHOLDER: writing sample title]", date: "[PLACEHOLDER: publication date]", outlet: "[PLACEHOLDER: outlet or brand]", url: "#contact" }
+  { title: "$20,000 in monthly PPC managed", date: "Breadcrumb", outlet: "8 client accounts", url: "#contact", action: "Paid media" },
+  { title: "30% engagement increase", date: "Content", outlet: "Multi-channel campaigns", url: "#contact", action: "Strategy" },
+  { title: "400,000+ social followers managed", date: "Holley", outlet: "28% audience growth", url: "#contact", action: "Social" },
+  { title: "17M+ documentary views", date: "Cutshort", outlet: "100K+ subscribers", url: "https://www.youtube.com/@Cutshort", action: "View channel" }
 ];
 
 const projectGrid = document.querySelector("#project-grid");
@@ -132,9 +138,13 @@ function renderProjects(category = "All") {
     const brand = createTextElement("p", "project-brand", project.brand);
     const role = createTextElement("p", "project-role", project.role);
     const result = createTextElement("p", "project-result", project.result);
-    const link = createTextElement("a", "project-link", "[PLACEHOLDER: project link] ↗");
+    const link = createTextElement("a", "project-link", `${project.link} ↗`);
     link.href = project.url || "#contact";
-    link.setAttribute("aria-label", `Add a project link for ${project.title}`);
+    link.setAttribute("aria-label", `${project.link}: ${project.title}`);
+    if (project.url.startsWith("http")) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
 
     card.append(number, tag, title, brand, role, result, link);
     return card;
@@ -209,8 +219,12 @@ writingSamples.forEach((sample, index) => {
   );
   const link = createTextElement("a", "writing-link", sample.title);
   link.href = sample.url || "#contact";
-  link.setAttribute("aria-label", `Add a link for this writing sample: ${sample.title}`);
-  const action = createTextElement("span", "writing-action", "[PLACEHOLDER: sample link] ↗");
+  link.setAttribute("aria-label", `${sample.action}: ${sample.title}`);
+  const action = createTextElement("span", "writing-action", `${sample.action} ↗`);
+  if (sample.url.startsWith("http")) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   link.append(action);
   item.append(link);
   writingList.append(item);
