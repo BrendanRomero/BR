@@ -11,6 +11,7 @@ Open `index.html` in a browser or run a local static server from the repository 
 - Replace the project entries, including roles, results, and links, in the `projects` array at the top of `script.js`.
 - Replace `VIDEO_ID_1`, `VIDEO_ID_2`, and `VIDEO_ID_3` in the `videos` array with YouTube video IDs.
 - Replace the press and writing examples in the `writingSamples` array at the top of `script.js`.
+- The video list is in the `videos` array in `script.js`; update each video ID, title, channel, start time, and matching local thumbnail in `assets/videos/`.
 - Fill in the experience timeline and replace the photo placeholder in `index.html`.
 - Replace placeholder project results with verified outcomes before sharing.
 - The scrolling brand strip uses local logo assets in `assets/logos/`; those can be replaced with approved higher-resolution brand files.

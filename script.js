@@ -50,9 +50,48 @@ const projects = [
 ];
 
 const videos = [
-  { id: "VIDEO_ID_1", title: "Video placeholder 01" },
-  { id: "VIDEO_ID_2", title: "Video placeholder 02" },
-  { id: "VIDEO_ID_3", title: "Video placeholder 03" }
+  {
+    id: "onhpSb-daAw",
+    title: 'The Lightest, Brightest, Ultimate 7" Digital Dashboard Display - CD-7 Carbon',
+    channel: "AEM Electronics",
+    thumbnail: "./assets/videos/aem-cd7-dashboard.jpg",
+    start: 0
+  },
+  {
+    id: "mNOYS-duUJY",
+    title: "EV Electrical Systems BASICS!",
+    channel: "AEM Electronics",
+    thumbnail: "./assets/videos/aem-ev-systems-basics.jpg",
+    start: 57
+  },
+  {
+    id: "g4c9CNUGCsI",
+    title: "Holley Sniper 2 EFI: Your Complete Installation Guide To Sniper 2",
+    channel: "Holley",
+    thumbnail: "./assets/videos/holley-sniper-installation.jpg",
+    start: 0
+  },
+  {
+    id: "5eZhYwDxYPc",
+    title: "Inside the $100 Million Disaster of Marvel's Blade",
+    channel: "Cutshort",
+    thumbnail: "./assets/videos/cutshort-blade-video.jpg",
+    start: 187
+  },
+  {
+    id: "92sKxNWaXO4",
+    title: "Live at SEMA: Electrifying a Vehicle in Just 3 Days",
+    channel: "Ampere EV",
+    thumbnail: "./assets/videos/ampere-sema-video.jpg",
+    start: 578
+  },
+  {
+    id: "DyzXxzycXgk",
+    title: "S3, E1 Mike Rowe Video Interview",
+    channel: "The Truck Show Podcast",
+    thumbnail: "./assets/videos/truck-show-mike-rowe.jpg",
+    start: 1670
+  }
 ];
 
 const writingSamples = [
@@ -115,15 +154,48 @@ filterButtons.forEach((button) => {
 videos.forEach((video, index) => {
   const figure = document.createElement("figure");
   figure.className = "video-card";
-  const frame = document.createElement("iframe");
-  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?rel=0`;
-  frame.title = video.title;
-  frame.loading = "lazy";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  frame.allowFullscreen = true;
-  const caption = createTextElement("figcaption", "video-caption", `Video ${String(index + 1).padStart(2, "0")} · Replace placeholder ID`);
-  figure.append(frame, caption);
+  const poster = document.createElement("button");
+  poster.className = "video-poster";
+  poster.type = "button";
+  poster.setAttribute("aria-label", `Play ${video.title}${video.start ? ` from ${video.start} seconds` : ""}`);
+
+  const thumbnail = document.createElement("img");
+  thumbnail.className = "video-thumbnail";
+  thumbnail.src = video.thumbnail;
+  thumbnail.alt = "";
+  thumbnail.loading = "lazy";
+  thumbnail.decoding = "async";
+
+  const playIcon = createTextElement("span", "video-play", "▶");
+  playIcon.setAttribute("aria-hidden", "true");
+  poster.append(thumbnail, playIcon);
+
+  if (video.start > 0) {
+    const timestamp = createTextElement("span", "video-timestamp", `${Math.floor(video.start / 60)}:${String(video.start % 60).padStart(2, "0")}`);
+    timestamp.setAttribute("aria-hidden", "true");
+    poster.append(timestamp);
+  }
+
+  poster.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    const startParam = video.start > 0 ? `&start=${video.start}` : "";
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&playsinline=1${startParam}`;
+    frame.title = video.title;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    poster.replaceWith(frame);
+    frame.focus();
+  });
+
+  const caption = document.createElement("figcaption");
+  caption.className = "video-caption";
+  caption.append(
+    createTextElement("span", "video-channel", video.channel),
+    createTextElement("h3", "video-title", video.title)
+  );
+  figure.append(poster, caption);
   videoGrid.append(figure);
 });
 
