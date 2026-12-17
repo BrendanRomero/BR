@@ -13,6 +13,7 @@ Open `index.html` in a browser or run a local static server from the repository 
 - Replace the press and writing examples in the `writingSamples` array at the top of `script.js`.
 - The video list is in the `videos` array in `script.js`; update each video ID, title, channel, start time, and matching local thumbnail in `assets/videos/`.
 - Fill in the experience timeline and replace the photo placeholder in `index.html`.
+- The education section and local college logos are in `index.html` and `assets/education/`.
 - Replace placeholder project results with verified outcomes before sharing.
 - The scrolling brand strip uses local logo assets in `assets/logos/`; those can be replaced with approved higher-resolution brand files.
 
