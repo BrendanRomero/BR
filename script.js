@@ -176,25 +176,25 @@ const videos = [
     purpose: "Product education and consideration"
   },
   {
-    id: "mNOYS-duUJY",
-    title: "EV Electrical Systems BASICS!",
-    channel: "AEM Electronics",
-    thumbnail: "./assets/videos/aem-ev-systems-basics.jpg",
-    start: 57,
-    type: "Educational content",
-    objective: "Explain EV electrical systems in an accessible, practical format.",
-    audience: "EV builders, technicians, and technical learners",
-    responsibility: "Script development and video production",
-    purpose: "Category education and brand expertise"
+    id: "5eZhYwDxYPc",
+    title: "Inside the $100 Million Disaster of Marvel's Blade",
+    channel: "Cutshort",
+    thumbnail: "https://i.ytimg.com/vi/5eZhYwDxYPc/hqdefault.jpg",
+    start: 395,
+    type: "Independent documentary",
+    objective: "Explore the production history and challenges behind Marvel's Blade.",
+    audience: "Film-history viewers and documentary audiences",
+    responsibility: "Research, scripting, editing, and publication",
+    purpose: "Audience growth and independent storytelling"
   },
   {
-    id: "g4c9CNUGCsI",
-    title: "Holley Sniper 2 EFI: Your Complete Installation Guide To Sniper 2",
+    id: "CVveszK5V2E",
+    title: "Holley High Voltage 2021: 1972 Plymouth “Project Electrollite”",
     channel: "Holley",
-    thumbnail: "./assets/videos/holley-sniper-installation.jpg",
+    thumbnail: "https://i.ytimg.com/vi/CVveszK5V2E/hqdefault.jpg",
     start: 0,
     type: "Product education",
-    objective: "Walk viewers through installation and setup so they can understand the complete process.",
+    objective: "Showcase the electrified 1972 Plymouth and Holley's high-voltage performance technology.",
     audience: "Automotive owners and EFI installers",
     responsibility: "Video production and instructional presentation",
     purpose: "Purchase support and product adoption"
@@ -430,21 +430,6 @@ videos.forEach((video, index) => {
     createTextElement("p", "video-type", video.type),
     createTextElement("p", "video-description", video.objective)
   );
-  const context = document.createElement("dl");
-  context.className = "video-context";
-  [
-    ["Audience", video.audience],
-    ["My role", video.responsibility],
-    ["Purpose", video.purpose]
-  ].forEach(([term, detail]) => {
-    const group = document.createElement("div");
-    group.append(
-      createTextElement("dt", "video-context-term", term),
-      createTextElement("dd", "video-context-detail", detail)
-    );
-    context.append(group);
-  });
-  caption.append(context);
   figure.append(poster, caption);
   videoGrid.append(figure);
 });
