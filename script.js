@@ -76,6 +76,37 @@ const videos = [
 const videoGrid = document.querySelector("#video-grid");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
+const toolkitGrid = document.querySelector("#toolkit-grid");
+
+const toolkitCategories = [
+  { title: "Paid media", tools: ["Google Ads", "Meta Ads", "YouTube Ads", "TikTok Ads", "LinkedIn Ads"] },
+  { title: "Analytics", tools: ["Google Analytics 4", "YouTube Analytics", "Looker Studio", "Google Tag Manager", "Microsoft Excel", "Tableau"] },
+  { title: "Search and research", tools: ["Semrush", "Google Trends", "Google Search Console"] },
+  { title: "Social and publishing", tools: ["YouTube Studio", "Buffer", "Hootsuite", "Later"] },
+  { title: "Email and CRM", tools: ["HubSpot", "Mailchimp", "ActiveCampaign", "Klaviyo", "Salesforce", "Marketo"] },
+  { title: "Video and design", tools: ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop", "Adobe Audition", "Adobe Illustrator", "Canva", "CapCut"] },
+  { title: "Project and operations", tools: ["Notion", "Asana", "Slack"] },
+  { title: "AI and workflow", tools: ["Claude", "Gemini"] }
+];
+
+toolkitGrid.replaceChildren(...toolkitCategories.map(({ title, tools }) => {
+  const category = document.createElement("article");
+  category.className = "toolkit-category";
+
+  const categoryTitle = document.createElement("h3");
+  categoryTitle.className = "toolkit-category-title";
+  categoryTitle.textContent = title;
+
+  const list = document.createElement("ul");
+  tools.forEach((tool) => {
+    const item = document.createElement("li");
+    item.textContent = tool;
+    list.append(item);
+  });
+
+  category.append(categoryTitle, list);
+  return category;
+}));
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
